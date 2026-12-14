@@ -169,7 +169,10 @@
       ? `<span class="version-pill">${escapeHtml(versionText)}</span>`
       : "";
 
-    const idHtml = item.id ? `<div class="card-id">${escapeHtml(item.id)}</div>` : "";
+    const showId =
+      item.id &&
+      item.id.toLowerCase() !== String(item.name || "").trim().toLowerCase();
+    const idHtml = showId ? `<div class="card-id">${escapeHtml(item.id)}</div>` : "";
 
     const tagsHtml =
       item.tags && item.tags.length
@@ -180,7 +183,7 @@
 
     const cmdHtml = item.command
       ? `<div class="cmd-box">
-           <code>${escapeHtml(item.command)}</code>
+           <code title="${escapeHtml(item.command)}">${escapeHtml(item.command)}</code>
            <button class="copy-btn" type="button" data-copy-text="${escapeHtml(item.command)}">Copy</button>
          </div>`
       : "";
@@ -191,14 +194,21 @@
         `<a class="btn btn-primary" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.downloadLabel || "Download")}</a>`
       );
     }
-    if (item.docsUrl) {
+    if (item.repoUrl) {
+      const primaryClass = !item.downloadUrl ? " btn-primary" : "";
+      const label = item.repoLabel || (!item.downloadUrl ? "GitHub ↗" : "Source");
       actions.push(
-        `<a class="btn" href="${escapeHtml(item.docsUrl)}" target="_blank" rel="noopener noreferrer">Docs</a>`
+        `<a class="btn${primaryClass}" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
       );
     }
-    if (item.repoUrl) {
+    if (item.docsUrl) {
       actions.push(
-        `<a class="btn" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">Source</a>`
+        `<a class="btn" href="${escapeHtml(item.docsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.docsLabel || "Docs")}</a>`
+      );
+    }
+    if (item.copyValue) {
+      actions.push(
+        `<button class="btn" type="button" data-copy-text="${escapeHtml(item.copyValue)}" title="${escapeHtml(item.copyValue)}">${escapeHtml(item.copyLabel || "Copy")}</button>`
       );
     }
 
@@ -391,7 +401,7 @@
     });
 
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".copy-btn");
+      const btn = e.target.closest("[data-copy-text], [data-copy-target]");
       if (!btn) return;
       if (btn.dataset.copyText) {
         copyText(btn.dataset.copyText);
