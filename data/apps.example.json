@@ -1,0 +1,49 @@
+{
+  "site": {
+    "title": "Prem's Apps",
+    "subtitle": "Logos Basecamp modules, mobile apps, and self-hosted tools.",
+    "githubUrl": "https://github.com/YOUR_USERNAME/YOUR_REPO",
+    "basecampRepoUrl": "",
+    "fdroidRepoUrl": "",
+    "fdroidFingerprint": "YOUR_64_HEX_FDROID_SHA256_FINGERPRINT"
+  },
+  "basecamp": [
+    {
+      "id": "my_app_view",
+      "name": "My Logos App",
+      "version": "0.1.0",
+      "description": "Local-first multi-writer app for Logos Basecamp.",
+      "icon": "",
+      "tags": ["ui_qml", "Basecamp 0.3"],
+      "downloadUrl": "basecamp/logos-my_app_view-module.lgx",
+      "downloadLabel": "Download .lgx",
+      "repoUrl": "https://github.com/YOUR_USERNAME/my-logos-app"
+    }
+  ],
+  "mobile": [
+    {
+      "id": "xyz.example.myapp",
+      "name": "My Mobile App",
+      "version": "0.1.0",
+      "description": "Companion Android app syncing directly over Logos Delivery.",
+      "icon": "",
+      "tags": ["Android", "F-Droid"],
+      "downloadUrl": "https://github.com/YOUR_USERNAME/my-logos-app/releases/latest",
+      "downloadLabel": "Get APK",
+      "repoUrl": "https://github.com/YOUR_USERNAME/my-logos-app"
+    }
+  ],
+  "selfHosted": [
+    {
+      "id": "my-logos-hub",
+      "name": "Always-On Logos Hub",
+      "version": "0.1.0",
+      "description": "Headless Logos core module for offline catch-up and sync.",
+      "icon": "",
+      "tags": ["Nix", "Docker", "Headless"],
+      "command": "docker compose up -d",
+      "docsUrl": "https://github.com/YOUR_USERNAME/my-logos-hub#readme",
+      "repoUrl": "https://github.com/YOUR_USERNAME/my-logos-hub"
+    }
+  ]
+}

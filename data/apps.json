@@ -1,0 +1,13 @@
+{
+  "site": {
+    "title": "Prem's Apps",
+    "subtitle": "Logos Basecamp modules, mobile apps, and self-hosted tools.",
+    "githubUrl": "https://github.com/chaitanyaprem/apps",
+    "basecampRepoUrl": "https://apps.cprem.xyz/basecamp/logos-repo.json",
+    "fdroidRepoUrl": "https://apps.cprem.xyz/fdroid/repo",
+    "fdroidFingerprint": ""
+  },
+  "basecamp": [],
+  "mobile": [],
+  "selfHosted": []
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "name": "cprem-apps",
+  "displayName": "Prem's Logos Apps",
+  "description": "Logos Basecamp modules hosted at apps.cprem.xyz.",
+  "homepage": "https://apps.cprem.xyz/",
+  "indexUrl": "https://apps.cprem.xyz/basecamp/index.json",
+  "trustedSigners": []
+}
