@@ -86,12 +86,21 @@
       >
         <div class="repo-banner">
           <div class="repo-banner-text">
-            <strong>Basecamp Package Repository</strong>
-            <span>Add this URL in Logos Basecamp → Package Manager to install and update desktop modules.</span>
+            <strong>Logos Basecamp Apps</strong>
+            <p class="tab-intro">
+              Local-first desktop modules built for the <strong>Logos Basecamp</strong> runtime.
+              These apps run directly on your machine and sync peer-to-peer over Logos Delivery
+              without centralized cloud servers. Add the repository URL below in
+              <strong>Basecamp → Package Manager</strong> to discover, install, and update modules
+              as they ship.
+            </p>
           </div>
-          <div class="copy-field">
-            <code id="basecamp-repo-url">basecamp/logos-repo.json</code>
-            <button class="copy-btn" type="button" data-copy-target="basecamp-repo-url">Copy</button>
+          <div class="copy-wrap">
+            <span class="copy-label">Basecamp Package Repo URL</span>
+            <div class="copy-field">
+              <code id="basecamp-repo-url">basecamp/logos-repo.json</code>
+              <button class="copy-btn" type="button" data-copy-target="basecamp-repo-url">Copy</button>
+            </div>
           </div>
         </div>
         <div id="grid-basecamp" class="card-grid"></div>
@@ -106,12 +115,20 @@
       >
         <div class="repo-banner" id="fdroid-banner">
           <div class="repo-banner-text">
-            <strong>F-Droid Repository</strong>
-            <span id="fdroid-hint">Add this URL in F-Droid (or download an APK directly from an app card below).</span>
+            <strong>Mobile Apps</strong>
+            <p class="tab-intro" id="fdroid-hint">
+              Privacy-first Android companion apps distributed outside Google Play via a
+              self-hosted <strong>F-Droid repository</strong> and direct signed APKs. Built to work
+              offline-first and sync directly with your desktop modules or home hub. Add the
+              repository URL below in F-Droid once mobile builds are published.
+            </p>
           </div>
-          <div class="copy-field">
-            <code id="fdroid-repo-url">fdroid/repo</code>
-            <button class="copy-btn" type="button" data-copy-target="fdroid-repo-url">Copy</button>
+          <div class="copy-wrap">
+            <span class="copy-label">F-Droid Repo URL</span>
+            <div class="copy-field">
+              <code id="fdroid-repo-url">fdroid/repo</code>
+              <button class="copy-btn" type="button" data-copy-target="fdroid-repo-url">Copy</button>
+            </div>
           </div>
         </div>
         <div id="grid-mobile" class="card-grid"></div>
@@ -126,8 +143,12 @@
       >
         <div class="repo-banner">
           <div class="repo-banner-text">
-            <strong>Self-Hosted Services &amp; Hubs</strong>
-            <span>Tools, headless Logos hubs, and services you can run on your own server or home box.</span>
+            <strong>Self-Hosted Apps</strong>
+            <p class="tab-intro">
+              Standalone web apps, local vaults, and headless services designed to run on your own
+              Linux machine, home server, or private LAN/VPN. No cloud accounts, no external
+              trackers, and full ownership of your data across your household devices.
+            </p>
           </div>
         </div>
         <div id="grid-self-hosted" class="card-grid"></div>

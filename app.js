@@ -33,7 +33,22 @@
 
   function monogram(name) {
     const clean = String(name || "?").trim();
+    const capitals = clean.match(/[A-Z]/g);
+    if (capitals && capitals.length >= 2) {
+      return (capitals[0] + capitals[1]).toUpperCase();
+    }
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length >= 2) {
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
     return clean.slice(0, 2).toUpperCase();
+  }
+
+  function formatVersion(version) {
+    const raw = String(version || "").trim();
+    if (!raw) return "";
+    if (/^\d/.test(raw)) return `v${raw}`;
+    return raw;
   }
 
   let toastTimer = null;
@@ -149,8 +164,9 @@
       ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy">`
       : escapeHtml(monogram(item.name));
 
-    const versionHtml = item.version
-      ? `<span class="version-pill">v${escapeHtml(String(item.version).replace(/^v/, ""))}</span>`
+    const versionText = formatVersion(item.version);
+    const versionHtml = versionText
+      ? `<span class="version-pill">${escapeHtml(versionText)}</span>`
       : "";
 
     const idHtml = item.id ? `<div class="card-id">${escapeHtml(item.id)}</div>` : "";
@@ -222,16 +238,16 @@
 
     const messages = {
       basecamp: {
-        title: "No Basecamp apps published yet",
-        body: "Drop portable <code>.lgx</code> files into <code>basecamp/</code> and run <code>python3 scripts/update-basecamp-index.py</code>, or add entries to <code>data/apps.json</code>.",
+        title: "Basecamp modules coming soon",
+        body: "Logos Basecamp modules — including the upcoming Basecamp edition of KinDesk — will appear here once packaged as portable <code>.lgx</code> builds.",
       },
       mobile: {
-        title: "No mobile apps published yet",
-        body: "Add Android / iOS apps to the <code>mobile</code> list in <code>data/apps.json</code> (and optionally host an F-Droid repo under <code>fdroid/repo/</code>).",
+        title: "Mobile apps coming soon",
+        body: "Signed Android APKs and F-Droid releases will appear here as companion mobile apps ship.",
       },
       "self-hosted": {
         title: "No self-hosted apps listed yet",
-        body: "Add Docker, Nix, or binary self-hosted tools to the <code>selfHosted</code> list in <code>data/apps.json</code>.",
+        body: "Standalone Linux and home-server apps will appear here as they are published.",
       },
     };
 

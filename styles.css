@@ -248,11 +248,9 @@ a:hover {
 /* Repo banner */
 .repo-banner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   margin-bottom: 22px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -262,17 +260,39 @@ a:hover {
 .repo-banner-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 220px;
-  flex: 1 1 320px;
+  gap: 6px;
 }
 
 .repo-banner-text strong {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
-.repo-banner-text span {
-  font-size: 0.85rem;
+.tab-intro {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 78ch;
+}
+
+.tab-intro strong {
+  font-size: inherit;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.copy-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.copy-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
@@ -293,7 +313,7 @@ a:hover {
   color: var(--text);
   overflow-x: auto;
   white-space: nowrap;
-  max-width: 420px;
+  max-width: 100%;
 }
 
 .copy-btn {

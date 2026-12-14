@@ -9,5 +9,17 @@
   },
   "basecamp": [],
   "mobile": [],
-  "selfHosted": []
+  "selfHosted": [
+    {
+      "id": "kindesk",
+      "name": "KinDesk",
+      "version": "early alpha",
+      "description": "100% local, multi-device family medical companion for Linux. One FastAPI process serves the React 19 SPA and a SQLite vault from a single port — zero cloud APIs or telemetry — with lab trends, a DICOM viewer, HL7 FHIR export, and local OpenAI-compatible model routing.",
+      "icon": "",
+      "tags": ["Linux", "FastAPI", "React 19", "SQLite", "Local AI", "AGPL-3.0"],
+      "command": "git clone https://github.com/chaitanyaprem/kindesk.git",
+      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/main/docs/deploy.md",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk"
+    }
+  ]
 }
