@@ -370,9 +370,9 @@ a:hover {
 }
 
 .app-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--accent-soft);
   color: var(--accent);
@@ -382,6 +382,10 @@ a:hover {
   font-size: 1rem;
   flex-shrink: 0;
   overflow: hidden;
+}
+
+.app-icon.has-image {
+  background: transparent;
 }
 
 .app-icon img {
@@ -405,11 +409,21 @@ a:hover {
 
 .card-title {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-title a:hover {
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .version-pill {
@@ -484,36 +498,48 @@ a:hover {
   margin-top: auto;
 }
 
-.btn {
+.lnk {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
   background: var(--code-bg);
-  color: var(--text);
+  color: var(--text-muted);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
-.btn:hover {
+.lnk svg {
+  opacity: 0.82;
+  flex-shrink: 0;
+}
+
+.lnk:hover {
+  color: var(--accent);
   border-color: var(--accent);
   text-decoration: none;
 }
 
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+.lnk:hover svg {
+  opacity: 1;
 }
 
-.btn-primary:hover {
-  opacity: 0.92;
+.lnk-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.lnk-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 

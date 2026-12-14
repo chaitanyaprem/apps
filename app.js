@@ -159,10 +159,26 @@
     return haystack.includes(q);
   }
 
+  const ICONS = {
+    github:
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+    docs:
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2.5h6l3 3v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M9.5 2.5v3h3"/><path d="M5.5 8.5h5M5.5 11h3.5"/></svg>',
+    copy:
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>',
+    download:
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.75 7.5 8 10.75 11.25 7.5"/><path d="M2.5 13h11"/></svg>',
+  };
+
   function renderCard(item) {
-    const iconHtml = item.icon
+    const hasIcon = Boolean(item.icon);
+    const iconHtml = hasIcon
       ? `<img src="${escapeHtml(item.icon)}" alt="" loading="lazy">`
       : escapeHtml(monogram(item.name));
+
+    const titleInner = item.repoUrl
+      ? `<a href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a>`
+      : escapeHtml(item.name);
 
     const versionText = formatVersion(item.version);
     const versionHtml = versionText
@@ -191,24 +207,23 @@
     const actions = [];
     if (item.downloadUrl) {
       actions.push(
-        `<a class="btn btn-primary" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.downloadLabel || "Download")}</a>`
+        `<a class="lnk lnk-primary" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>${escapeHtml(item.downloadLabel || "Download")}</span></a>`
       );
     }
     if (item.repoUrl) {
-      const primaryClass = !item.downloadUrl ? " btn-primary" : "";
-      const label = item.repoLabel || (!item.downloadUrl ? "GitHub ↗" : "Source");
+      const label = item.repoLabel || "Source";
       actions.push(
-        `<a class="btn${primaryClass}" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+        `<a class="lnk" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${escapeHtml(label)}</span></a>`
       );
     }
     if (item.docsUrl) {
       actions.push(
-        `<a class="btn" href="${escapeHtml(item.docsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.docsLabel || "Docs")}</a>`
+        `<a class="lnk" href="${escapeHtml(item.docsUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.docs}<span>${escapeHtml(item.docsLabel || "Docs")}</span></a>`
       );
     }
     if (item.copyValue) {
       actions.push(
-        `<button class="btn" type="button" data-copy-text="${escapeHtml(item.copyValue)}" title="${escapeHtml(item.copyValue)}">${escapeHtml(item.copyLabel || "Copy")}</button>`
+        `<button class="lnk" type="button" data-copy-text="${escapeHtml(item.copyValue)}" title="${escapeHtml(item.copyValue)}">${ICONS.copy}<span>${escapeHtml(item.copyLabel || "Copy")}</span></button>`
       );
     }
 
@@ -219,10 +234,10 @@
     return `
       <article class="card">
         <div class="card-head">
-          <div class="app-icon" aria-hidden="true">${iconHtml}</div>
+          <div class="app-icon${hasIcon ? " has-image" : ""}" aria-hidden="true">${iconHtml}</div>
           <div class="card-title-group">
             <div class="card-title-row">
-              <h2 class="card-title">${escapeHtml(item.name)}</h2>
+              <h2 class="card-title">${titleInner}</h2>
               ${versionHtml}
             </div>
             ${idHtml}
