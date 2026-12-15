@@ -7,7 +7,41 @@
     "fdroidRepoUrl": "https://apps.cprem.xyz/fdroid/repo",
     "fdroidFingerprint": ""
   },
-  "basecamp": [],
+  "basecamp": [
+    {
+      "id": "kindesk_ui",
+      "name": "KinDesk",
+      "description": "100% local family medical companion for Logos Basecamp — status and sync control view backed by KinDesk's engine supervisor, encrypted backups, and multi-device sync core.",
+      "icon": "assets/icons/kindesk.svg",
+      "tags": ["ui_qml", "pre-release"],
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "repoLabel": "Source",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseLabel": "Release",
+      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/main/docs/deploy.md",
+      "docsLabel": "Docs"
+    },
+    {
+      "id": "kindesk_core",
+      "name": "KinDesk Core",
+      "icon": "assets/icons/kindesk.svg",
+      "tags": ["core"],
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "repoLabel": "Source",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseLabel": "Release"
+    },
+    {
+      "id": "kindesk_ui_backend",
+      "name": "KinDesk UI Backend",
+      "icon": "assets/icons/kindesk.svg",
+      "tags": ["core"],
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "repoLabel": "Source",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseLabel": "Release"
+    }
+  ],
   "mobile": [],
   "selfHosted": [
     {

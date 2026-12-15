@@ -1,6 +1,118 @@
 {
   "schemaVersion": 2,
   "repositoryName": "cprem-apps",
-  "generatedAt": "2026-12-14T00:00:00Z",
-  "packages": []
+  "generatedAt": "2026-12-15T06:52:12Z",
+  "packages": [
+    {
+      "name": "kindesk_core",
+      "versions": [
+        {
+          "releasedAt": "2026-12-15T06:52:12Z",
+          "publisherRef": "kindesk_core-v0.2.0",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.2.0/kindesk_core-0.2.0.lgx",
+          "size": 12972322,
+          "sha256": "54c5e72a905f720797f57e4de2955930a8083b07f614b57a9d1623994691993e",
+          "rootHash": "430c8b017bce7d4236c83324ee0d5372157ea0764c0d9f4b39c31f02a54e66b1",
+          "manifest": {
+            "author": "KinDesk",
+            "category": "general",
+            "dependencies": [],
+            "description": "KinDesk engine supervisor, encrypted backups, and multi-device sync core",
+            "hashes": {
+              "root": "430c8b017bce7d4236c83324ee0d5372157ea0764c0d9f4b39c31f02a54e66b1",
+              "variants": "f268a10183df7d36d43effdabc3f98629c7717b0168aa8e6ab4fc83f365131f7",
+              "variants/darwin-arm64": "2fa64d5e644959c9f37730c3d876fdbdc217cbd7ccf0495598dd0b3b86acf400",
+              "variants/linux-amd64": "6183dc3d1ec66ae88da5c1ced270b26f84fcb802c0ae054230a524800329763d",
+              "variants/linux-arm64": "f2add599dc48ba89e10cf45c5774029032b0db295ac39df794b07e3d86d69da1"
+            },
+            "icon": "",
+            "main": {
+              "darwin-arm64": "kindesk_core_plugin.dylib",
+              "linux-amd64": "kindesk_core_plugin.so",
+              "linux-arm64": "kindesk_core_plugin.so"
+            },
+            "manifestVersion": "0.4.0",
+            "name": "kindesk_core",
+            "type": "core",
+            "version": "0.2.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "kindesk_ui",
+      "versions": [
+        {
+          "releasedAt": "2026-12-15T06:52:12Z",
+          "publisherRef": "kindesk_ui-v0.2.0",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.2.0/kindesk_ui-0.2.0.lgx",
+          "size": 56226,
+          "sha256": "1634ba3b5479b2b26c642dbd2736bf35dba37871b447e26f1d5433dc0f511fab",
+          "rootHash": "7fe8fbe05594fda7cfd8552d9613e437615ba24f428f67bd017abccaadb3f18d",
+          "manifest": {
+            "author": "KinDesk",
+            "category": "general",
+            "dependencies": [
+              "kindesk_ui_backend",
+              "kindesk_core"
+            ],
+            "description": "KinDesk Phase 0-4 Basecamp status and sync control screen",
+            "hashes": {
+              "assets": "d5641766e38f097886f506f7582fe226a447ebbcd25f31f38afadae6c0758b0f",
+              "root": "7fe8fbe05594fda7cfd8552d9613e437615ba24f428f67bd017abccaadb3f18d",
+              "variants": "aa920c00163db8f7d2738a25fdb1bd15e359b5a4516de5bfc82b9748a05e96a6",
+              "variants/darwin-arm64": "c41fd0b01a15ee53c6546a3472789dffb72f84c8ad6edd053ea91e52f33dacca",
+              "variants/linux-amd64": "c41fd0b01a15ee53c6546a3472789dffb72f84c8ad6edd053ea91e52f33dacca",
+              "variants/linux-arm64": "c41fd0b01a15ee53c6546a3472789dffb72f84c8ad6edd053ea91e52f33dacca"
+            },
+            "icon": "assets/icon.png",
+            "main": {},
+            "manifestVersion": "0.4.0",
+            "name": "kindesk_ui",
+            "type": "ui_qml",
+            "version": "0.2.0",
+            "view": "Main.qml"
+          }
+        }
+      ]
+    },
+    {
+      "name": "kindesk_ui_backend",
+      "versions": [
+        {
+          "releasedAt": "2026-12-15T06:52:12Z",
+          "publisherRef": "kindesk_ui_backend-v0.2.0",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.2.0/kindesk_ui_backend-0.2.0.lgx",
+          "size": 11879869,
+          "sha256": "ca97a9b8af147befe397ff66c8edce885349633e5715b34f9dcbb72af367d2ad",
+          "rootHash": "add228dbfcc1b143560c0494dff9cf0de44ec0258d22c756d3555da23aafa8aa",
+          "manifest": {
+            "author": "KinDesk",
+            "category": "general",
+            "dependencies": [
+              "kindesk_core"
+            ],
+            "description": "PHI-free relay from the KinDesk status view to kindesk_core",
+            "hashes": {
+              "root": "add228dbfcc1b143560c0494dff9cf0de44ec0258d22c756d3555da23aafa8aa",
+              "variants": "043a9f77bedb77126131825f39d80e10939d982fec9575748e50b0c150685f4e",
+              "variants/darwin-arm64": "213d3ab99c377399935aad5e7ae1e523aa948bc964f31693bec3fa1b07b463a8",
+              "variants/linux-amd64": "b60e67198bd50ccdf6027ac5a9150de6e0aaca5b82049a4768b94e215005d997",
+              "variants/linux-arm64": "6b5de0cf30b0c0ddee2e3742ac2e270e56a16317e8958c648c8f283e8cf2fffe"
+            },
+            "icon": "",
+            "main": {
+              "darwin-arm64": "kindesk_ui_backend_plugin.dylib",
+              "linux-amd64": "kindesk_ui_backend_plugin.so",
+              "linux-arm64": "kindesk_ui_backend_plugin.so"
+            },
+            "manifestVersion": "0.4.0",
+            "name": "kindesk_ui_backend",
+            "type": "core",
+            "version": "0.2.0"
+          }
+        }
+      ]
+    }
+  ]
 }

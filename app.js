@@ -3,12 +3,21 @@
   const state = {
     activeTab: "basecamp",
     query: "",
+    showCore: false,
     catalog: {
       site: {},
       basecamp: [],
       mobile: [],
       selfHosted: [],
     },
+  };
+
+  const PLATFORM_LABELS = {
+    "darwin-arm64": "macOS",
+    "darwin-amd64": "macOS Intel",
+    "linux-amd64": "Linux x64",
+    "linux-arm64": "Linux ARM64",
+    "windows-amd64": "Windows",
   };
 
   function getSiteBaseUrl() {
@@ -168,6 +177,8 @@
       '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>',
     download:
       '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8"/><path d="M4.75 7.5 8 10.75 11.25 7.5"/><path d="M2.5 13h11"/></svg>',
+    release:
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.75V3.5a1 1 0 0 1 1-1h4.25l5.75 5.75-4.75 4.75L2.5 7.75z"/><circle cx="5.75" cy="5.75" r="1"/></svg>',
   };
 
   function renderCard(item) {
@@ -189,6 +200,20 @@
       item.id &&
       item.id.toLowerCase() !== String(item.name || "").trim().toLowerCase();
     const idHtml = showId ? `<div class="card-id">${escapeHtml(item.id)}</div>` : "";
+
+    const depsHtml =
+      item.dependencies && item.dependencies.length
+        ? `<div class="meta-row"><span class="meta-label">needs</span>${item.dependencies
+            .map((d) => `<span class="meta-chip">${escapeHtml(d)}</span>`)
+            .join("")}</div>`
+        : "";
+
+    const platsHtml =
+      item.platforms && item.platforms.length
+        ? `<div class="meta-row"><span class="meta-label">runs on</span>${item.platforms
+            .map((p) => `<span class="meta-chip">${escapeHtml(p)}</span>`)
+            .join("")}</div>`
+        : "";
 
     const tagsHtml =
       item.tags && item.tags.length
@@ -214,6 +239,11 @@
       const label = item.repoLabel || "Source";
       actions.push(
         `<a class="lnk" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${escapeHtml(label)}</span></a>`
+      );
+    }
+    if (item.releaseUrl) {
+      actions.push(
+        `<a class="lnk" href="${escapeHtml(item.releaseUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.release}<span>${escapeHtml(item.releaseLabel || "Release")}</span></a>`
       );
     }
     if (item.docsUrl) {
@@ -244,6 +274,8 @@
           </div>
         </div>
         <p class="card-desc">${escapeHtml(item.description || "")}</p>
+        ${depsHtml}
+        ${platsHtml}
         ${tagsHtml}
         ${cmdHtml}
         ${actionsHtml}
@@ -288,18 +320,28 @@
   function renderAll() {
     const q = state.query.trim().toLowerCase();
 
+    const basecampAll = state.catalog.basecamp;
+    const coreItems = basecampAll.filter((item) => item.isCore);
+    const appItems = basecampAll.filter((item) => !item.isCore);
+    const basecampVisible = state.showCore ? basecampAll : appItems;
+
+    const toolbarEl = document.getElementById("basecamp-toolbar");
+    const coreCountEl = document.getElementById("core-count");
+    if (toolbarEl) toolbarEl.hidden = coreItems.length === 0;
+    if (coreCountEl) coreCountEl.textContent = String(coreItems.length);
+
     const groups = [
-      { key: "basecamp", items: state.catalog.basecamp },
-      { key: "mobile", items: state.catalog.mobile },
-      { key: "self-hosted", items: state.catalog.selfHosted },
+      { key: "basecamp", items: basecampVisible, badgeCount: appItems.length || basecampAll.length },
+      { key: "mobile", items: state.catalog.mobile, badgeCount: state.catalog.mobile.length },
+      { key: "self-hosted", items: state.catalog.selfHosted, badgeCount: state.catalog.selfHosted.length },
     ];
 
-    for (const { key, items } of groups) {
+    for (const { key, items, badgeCount } of groups) {
       const countEl = document.getElementById(`count-${key}`);
       const gridEl = document.getElementById(`grid-${key}`);
       const filtered = items.filter((item) => matchesQuery(item, q));
 
-      if (countEl) countEl.textContent = String(items.length);
+      if (countEl) countEl.textContent = String(badgeCount);
       if (gridEl) {
         gridEl.innerHTML = filtered.length
           ? filtered.map(renderCard).join("")
@@ -359,17 +401,38 @@
       const override = overrides.get(id) || {};
       seen.add(id);
 
+      const variantKeys = Object.keys(manifest.hashes || {})
+        .filter((k) => k.startsWith("variants/"))
+        .map((k) => k.slice("variants/".length));
+      const platforms =
+        override.platforms ||
+        variantKeys.map((k) => PLATFORM_LABELS[k] || k);
+
+      const isCore =
+        override.isCore !== undefined
+          ? Boolean(override.isCore)
+          : manifest.type === "core";
+
       merged.push({
         id,
         name: override.name || manifest.display_name || manifest.name || id,
         version: override.version || manifest.version || "",
         description: override.description || manifest.description || "",
         icon: override.icon || "",
+        isCore,
+        dependencies: override.dependencies || manifest.dependencies || [],
+        platforms,
         tags: override.tags || (manifest.type ? [manifest.type] : []),
         downloadUrl: override.downloadUrl || latest?.url || "",
         downloadLabel: override.downloadLabel || "Download .lgx",
         repoUrl: override.repoUrl || "",
+        repoLabel: override.repoLabel || "Source",
+        releaseUrl: override.releaseUrl || "",
+        releaseLabel: override.releaseLabel || "Release",
         docsUrl: override.docsUrl || "",
+        docsLabel: override.docsLabel || "Docs",
+        copyValue: override.copyValue || "",
+        copyLabel: override.copyLabel || "Copy",
       });
     }
 
@@ -378,6 +441,8 @@
       if (!seen.has(key)) merged.push(item);
     }
 
+    // Show user-facing apps first, core modules after
+    merged.sort((a, b) => Number(Boolean(a.isCore)) - Number(Boolean(b.isCore)));
     return merged;
   }
 
@@ -412,6 +477,12 @@
     const search = document.getElementById("search-input");
     search?.addEventListener("input", (e) => {
       state.query = e.target.value;
+      renderAll();
+    });
+
+    const coreToggle = document.getElementById("show-core-toggle");
+    coreToggle?.addEventListener("change", (e) => {
+      state.showCore = Boolean(e.target.checked);
       renderAll();
     });
 
