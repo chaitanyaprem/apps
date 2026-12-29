@@ -11,34 +11,46 @@
     {
       "id": "kindesk_ui",
       "name": "KinDesk",
-      "description": "100% local family medical companion for Logos Basecamp — status and sync control view backed by KinDesk's engine supervisor, encrypted backups, and multi-device sync core.",
+      "description": "Keep your household's medical records on your own computers: lab reports, scans, medications and a timeline. Devices on the same network stay in sync, and backups are encrypted. Early prototype: use made-up data only. It also needs a local checkout, so start with the install guide.",
       "icon": "assets/icons/kindesk.svg",
       "tags": ["ui_qml", "pre-release"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "dependencies": ["kindesk_core", "loam_core", "lan_mesh"],
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.2",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.2",
       "releaseLabel": "Release",
-      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/main/docs/deploy.md",
-      "docsLabel": "Docs"
+      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/kindesk-basecamp-v0.4.2/logos/basecamp/README.md",
+      "docsLabel": "Install guide"
     },
     {
       "id": "kindesk_core",
       "name": "KinDesk Core",
+      "description": "Runs the KinDesk engine and handles encrypted backups and device sync.",
       "icon": "assets/icons/kindesk.svg",
       "tags": ["core"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.2",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.2",
       "releaseLabel": "Release"
     },
     {
-      "id": "kindesk_ui_backend",
-      "name": "KinDesk UI Backend",
-      "icon": "assets/icons/kindesk.svg",
+      "id": "loam_core",
+      "name": "Loam Core",
+      "description": "Encrypted sync that KinDesk uses between devices. Built from a fork of Loam by vpavlin.",
       "tags": ["core"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk",
+      "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.2.0",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.2",
+      "releaseLabel": "Release"
+    },
+    {
+      "id": "lan_mesh",
+      "name": "LAN Mesh",
+      "description": "Lets KinDesk devices find each other and sync over your local network. Built from a fork of Loam by vpavlin.",
+      "tags": ["core"],
+      "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
+      "repoLabel": "Source",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.2",
       "releaseLabel": "Release"
     }
   ],
