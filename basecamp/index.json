@@ -1,30 +1,39 @@
 {
   "schemaVersion": 2,
   "repositoryName": "cprem-apps",
-  "generatedAt": "2026-12-30T07:06:36Z",
+  "generatedAt": "2026-12-30T10:52:27Z",
   "packages": [
     {
       "name": "kindesk_core",
       "versions": [
         {
-          "releasedAt": "2026-12-30T07:06:36Z",
-          "publisherRef": "kindesk_core-v0.4.4",
-          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.4/kindesk_core-0.4.4.lgx",
-          "size": 15018003,
-          "sha256": "6cb0d2cb612debf11d37f8599db44be7d6556ff25c68127201ec873aab7b590b",
-          "rootHash": "564786baf7b16b2760637bfffbf33b5adb909eab5d714118165d4bfe08740a54",
+          "releasedAt": "2026-12-30T10:52:27Z",
+          "publisherRef": "kindesk_core-v0.5.0",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.5.0/kindesk_core-0.5.0.lgx",
+          "size": 251984297,
+          "sha256": "2d7adf01b3ef84687cc263a9dbb85f09416bc3a830d06e3f931c40db863d00a6",
+          "rootHash": "ec5843d2d6f2b909ff10492efd6529673f382dd802d3fc1d733b07d541422ab9",
           "manifest": {
             "author": "KinDesk",
             "category": "general",
-            "dependencies": [],
+            "dependencies": [
+              {
+                "name": "loam_core",
+                "version": ">=0.10.0"
+              },
+              {
+                "name": "lan_mesh",
+                "version": ">=0.1.0"
+              }
+            ],
             "description": "KinDesk engine supervisor, encrypted backups, and multi-device sync core",
             "hashes": {
-              "assets": "ebe458651acd17bc67588e8fac35177b43d94b722a2b41053a900f1e6bfc7a7e",
-              "root": "564786baf7b16b2760637bfffbf33b5adb909eab5d714118165d4bfe08740a54",
-              "variants": "8e603df3ff758797d25e7af12d2eb16772db2f89f12507467a4ee95679be2630",
-              "variants/darwin-arm64": "aafd7b787385603524aee2bedd36b68186fba13c7723513f6cd8a8e481897e5a",
-              "variants/linux-amd64": "3d00be5b913c9d29927b73351b956129c6d6dcf17002fa478b1d5157e015462f",
-              "variants/linux-arm64": "012ffcc4d8507b9ea0285fd58042f6ed9db5e95da3a8a4cf943b861f98ca5a4a"
+              "assets": "8d62ad24f9c31bbca01b17cc7ab9cb1dff196643a12f5562e34eeb7a904a5216",
+              "root": "ec5843d2d6f2b909ff10492efd6529673f382dd802d3fc1d733b07d541422ab9",
+              "variants": "3e32f8e572821e913129d5937dcc0a3557a9a983a7474061eb05e7f37c250530",
+              "variants/darwin-arm64": "663d7ea4cf8be86e36367b266d8be63cfa7113800322b4f05eeeef7169b29ed7",
+              "variants/linux-amd64": "9eb4a339bd0491dbce69b237ee87c37a8b155b384b8023c8d401f1e494ee7902",
+              "variants/linux-arm64": "16f6c0c612c5ff2008e36dd5a0d92f7c067b7a62b5f5affa634c3ad3c04752a8"
             },
             "icon": "",
             "main": {
@@ -35,13 +44,11 @@
             "manifestVersion": "0.7.0",
             "name": "kindesk_core",
             "optional_dependencies": [
-              "loam_core",
               "delivery_module",
-              "storage_module",
-              "lan_mesh"
+              "storage_module"
             ],
             "type": "core",
-            "version": "0.4.4"
+            "version": "0.5.0"
           }
         }
       ]
@@ -50,28 +57,31 @@
       "name": "kindesk_ui",
       "versions": [
         {
-          "releasedAt": "2026-12-30T07:06:36Z",
-          "publisherRef": "kindesk_ui-v0.4.4",
-          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.4/kindesk_ui-0.4.4.lgx",
-          "size": 12560877,
-          "sha256": "d197dac353fccae77e32bdb36310ddd259bf8aa0c9ce37333fde4b4d6f9c40e8",
-          "rootHash": "ee1c2af1d3db99492232b3c176162149840452dbf071d974b2837c5c7dc6d00a",
+          "releasedAt": "2026-12-30T10:52:27Z",
+          "publisherRef": "kindesk_ui-v0.5.0",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.5.0/kindesk_ui-0.5.0.lgx",
+          "size": 12560847,
+          "sha256": "a4cf8d89c4c1d329e4a090e1317fa3646d8381f093074fe4998fe717d59fb770",
+          "rootHash": "de1e4dba2ae4c5dac2a1359dbe7ad97b2ebb5405c922f8e1d312b0677ae09a93",
           "manifest": {
             "author": "KinDesk",
             "backend": "kindesk_ui_backend",
             "category": "general",
             "dependencies": [
-              "kindesk_core"
+              {
+                "name": "kindesk_core",
+                "version": ">=0.5.0"
+              }
             ],
             "description": "KinDesk Basecamp household vault and Logos sync console",
             "display_name": "KinDesk",
             "hashes": {
-              "assets": "64630200b0371edd24adf5127d21447ddf8ea0feea138427ef7facb0034c27b6",
-              "root": "ee1c2af1d3db99492232b3c176162149840452dbf071d974b2837c5c7dc6d00a",
-              "variants": "f297c99227dc9e9694dbf63e9c7b144610b4b83dc4d1ac4f8adc394a5cfd3019",
-              "variants/darwin-arm64": "8b7ad919771a14b794e7d56c6c558e4adcb99d6317077f491b91ea812ddcdc10",
-              "variants/linux-amd64": "b1797997a149a5ae98c66dce9659fd4a9afb8c78f20d2f42daa79bf964390f79",
-              "variants/linux-arm64": "191bcb05f6a58c7502fac6441e12411505fe5e1f258769bd343b31c06ef07aa8"
+              "assets": "d6590e49afffe2f6eba213e0408f0f72d95d8b33f07a1f274905aec9cbb6a833",
+              "root": "de1e4dba2ae4c5dac2a1359dbe7ad97b2ebb5405c922f8e1d312b0677ae09a93",
+              "variants": "f62d4f07404cac069b96cf9301ce3d3663389703ddf0665980c0445a2518f4ce",
+              "variants/darwin-arm64": "079631be36c919c98cce6573dd619a84e4a34d759b4fcae8a4c21beeea5bc733",
+              "variants/linux-amd64": "6ebda0b3773c7df2dffa20522c72855cabf3bdcdb2ade4a58d7ab06bfb83af9e",
+              "variants/linux-arm64": "cde7c15b25357840def88e6a4cc440569161a597e101ea3183472f30966c9fbc"
             },
             "icon": "assets/icon.png",
             "main": {
@@ -82,7 +92,7 @@
             "manifestVersion": "0.7.0",
             "name": "kindesk_ui",
             "type": "ui_qml",
-            "version": "0.4.4",
+            "version": "0.5.0",
             "view": "qml/Main.qml"
           }
         }
@@ -92,9 +102,9 @@
       "name": "lan_mesh",
       "versions": [
         {
-          "releasedAt": "2026-12-30T07:06:36Z",
+          "releasedAt": "2026-12-30T10:52:27Z",
           "publisherRef": "lan_mesh-v0.1.0",
-          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.4/lan_mesh-0.1.0.lgx",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.5.0/lan_mesh-0.1.0.lgx",
           "size": 12220245,
           "sha256": "51a32bf24fa30d0006c3e8130ff9cb0b166ac979299f8205bacb2495caed7a04",
           "rootHash": "4d1859ff0c4aecde737a6be1d3a8be7c34cdc740f31dfe758fd1990aaad33c65",
@@ -130,9 +140,9 @@
       "name": "loam_core",
       "versions": [
         {
-          "releasedAt": "2026-12-30T07:06:36Z",
+          "releasedAt": "2026-12-30T10:52:27Z",
           "publisherRef": "loam_core-v0.10.0",
-          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.4/loam_core-0.10.0.lgx",
+          "url": "https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.5.0/loam_core-0.10.0.lgx",
           "size": 13476478,
           "sha256": "d5e4579332695aea356dde1d4dc141a5a65d759002eb2b6c249c21e4b75186ac",
           "rootHash": "a62ea666f91075bea1ec675f153304c95cfac618a04e7747ab68b7d8031b0351",

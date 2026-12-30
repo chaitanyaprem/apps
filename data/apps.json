@@ -11,15 +11,15 @@
     {
       "id": "kindesk_ui",
       "name": "KinDesk",
-      "description": "Keep your household's medical records on your own computers: lab reports, scans, medications and a timeline. Devices on the same network stay in sync, and backups are encrypted. Early prototype: use made-up data only. It also needs a local checkout, so start with the install guide.",
+      "description": "Keep your household's medical records on your own computers: lab reports, scans, medications and a timeline. Devices on the same network stay in sync, and backups are encrypted. Early prototype: use made-up data only. Installs from Basecamp's Package Manager: see the install guide.",
       "icon": "assets/icons/kindesk.svg",
       "tags": ["ui_qml", "pre-release"],
       "dependencies": ["kindesk_core", "loam_core", "lan_mesh"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.4",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.5.0",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.5.0",
       "releaseLabel": "Release",
-      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/kindesk-basecamp-v0.4.4/logos/basecamp/README.md",
+      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/kindesk-basecamp-v0.5.0/logos/basecamp/README.md",
       "docsLabel": "Install guide"
     },
     {
@@ -28,9 +28,9 @@
       "description": "Runs the KinDesk engine and handles encrypted backups and device sync.",
       "icon": "assets/icons/kindesk.svg",
       "tags": ["core"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.4",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.5.0",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.5.0",
       "releaseLabel": "Release"
     },
     {
@@ -40,7 +40,7 @@
       "tags": ["core"],
       "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.5.0",
       "releaseLabel": "Release"
     },
     {
@@ -50,7 +50,7 @@
       "tags": ["core"],
       "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.5.0",
       "releaseLabel": "Release"
     }
   ],
