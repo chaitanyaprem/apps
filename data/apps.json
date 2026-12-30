@@ -15,11 +15,11 @@
       "icon": "assets/icons/kindesk.svg",
       "tags": ["ui_qml", "pre-release"],
       "dependencies": ["kindesk_core", "loam_core", "lan_mesh"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.3",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.4",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.3",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
       "releaseLabel": "Release",
-      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/kindesk-basecamp-v0.4.3/logos/basecamp/README.md",
+      "docsUrl": "https://github.com/chaitanyaprem/kindesk/blob/kindesk-basecamp-v0.4.4/logos/basecamp/README.md",
       "docsLabel": "Install guide"
     },
     {
@@ -28,9 +28,9 @@
       "description": "Runs the KinDesk engine and handles encrypted backups and device sync.",
       "icon": "assets/icons/kindesk.svg",
       "tags": ["core"],
-      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.3",
+      "repoUrl": "https://github.com/chaitanyaprem/kindesk/tree/kindesk-basecamp-v0.4.4",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.3",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
       "releaseLabel": "Release"
     },
     {
@@ -40,7 +40,7 @@
       "tags": ["core"],
       "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.3",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
       "releaseLabel": "Release"
     },
     {
@@ -50,7 +50,7 @@
       "tags": ["core"],
       "repoUrl": "https://github.com/chaitanyaprem/loam-basecamp/tree/affca261cc08ddd9f1c7ae50d73548f12f5209ed",
       "repoLabel": "Source",
-      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.3",
+      "releaseUrl": "https://github.com/chaitanyaprem/kindesk/releases/tag/kindesk-basecamp-v0.4.4",
       "releaseLabel": "Release"
     }
   ],
