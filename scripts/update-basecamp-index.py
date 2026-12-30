@@ -8,7 +8,7 @@ Examples:
   # .lgx files hosted on a GitHub Release (recommended for larger binaries):
   python3 scripts/update-basecamp-index.py \
       --lgx-dir /tmp/kindesk-merged \
-      --url-base https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.3 \
+      --url-base https://github.com/chaitanyaprem/apps/releases/download/kindesk-v0.4.4 \
       --merge-existing
 """
 
