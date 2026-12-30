@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "repositoryName": "cprem-apps",
-  "generatedAt": "2026-12-30T10:52:27Z",
+  "generatedAt": "2026-12-30T17:36:07Z",
   "packages": [
     {
       "name": "kindesk_core",
@@ -43,10 +43,6 @@
             },
             "manifestVersion": "0.7.0",
             "name": "kindesk_core",
-            "optional_dependencies": [
-              "delivery_module",
-              "storage_module"
-            ],
             "type": "core",
             "version": "0.5.0"
           }
@@ -167,16 +163,11 @@
             },
             "manifestVersion": "0.6.0",
             "name": "loam_core",
-            "optional_dependencies": [
-              "keycard",
-              "delivery_module",
-              "shrooms_mesh",
-              "lan_mesh",
-              "rln_module",
-              "membership_allocation_client_module"
-            ],
             "type": "core",
-            "version": "0.10.0"
+            "version": "0.10.0",
+            "optional_dependencies": [
+              "lan_mesh"
+            ]
           }
         }
       ]
