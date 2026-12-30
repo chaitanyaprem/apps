@@ -119,6 +119,21 @@ def main() -> None:
         }
         scanned += 1
 
+    # Basecamp ticks every optional package it finds in any repository the user
+    # has added, so offer only the ones hosted here. Others can fail the install:
+    # keycard, for example, is Linux-only in one repository. The .lgx files keep
+    # their full list, so modules still use these packages when installed.
+    for pkg in by_name.values():
+        for entry in pkg.get("versions", []):
+            manifest = entry["manifest"]
+            offered = [
+                dep
+                for dep in manifest.pop("optional_dependencies", [])
+                if (dep if isinstance(dep, str) else dep.get("name")) in by_name
+            ]
+            if offered:
+                manifest["optional_dependencies"] = offered
+
     packages = [by_name[k] for k in sorted(by_name)]
     index_payload = {
         "schemaVersion": 2,
